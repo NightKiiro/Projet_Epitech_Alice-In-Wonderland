@@ -1,5 +1,5 @@
 import argparse
-import requests #type: ignore
+import requests 
 import os
 import re
 
@@ -39,31 +39,28 @@ def download_book(book_id):
     """
     Télécharge le livre Gutenberg brut
     """
-
     url = f"{BASE_URL}/{book_id}/{book_id}-0.txt"
     response = requests.get(url)
-
-    data = get_book_info(book_id)
 
     if response.status_code != 200:
         print("Livre introuvable.")
         return
 
+    data = get_book_info(book_id)
+
     os.makedirs("data/raw", exist_ok=True)
 
     safe_title = clean_filename(data["title"])
-    if f"data/raw/{book_id}_{safe_title}.txt":
+    path = f"data/raw/{book_id}_{safe_title}.txt"
+
+    if os.path.exists(path):
         print("Ce livre est deja download")
-    else:
-        path = f"data/raw/{book_id}_{safe_title}.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(response.text)
-            print(f"Livre téléchargé : {path}")
+        return
 
-    
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(response.text)
 
-    
-
+    print(f"Livre téléchargé : {path}")
 
 def main():
 
