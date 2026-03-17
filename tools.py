@@ -60,10 +60,6 @@ def download_book(book_id):
             f.write(response.text)
             print(f"Livre téléchargé : {path}")
 
-    
-
-    
-
 
 def main():
 

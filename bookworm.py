@@ -1,22 +1,47 @@
 import argparse
 
+from src.lexdiv import lexdiv_from_book
 
-def main():
 
-    parser = argparse.ArgumentParser(
-        description="Bookworm NLP Tool"
-    )
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Bookworm NLP Tool")
 
-    parser.add_argument("--lexdiv", type=int)
-    parser.add_argument("--topics", type=int)
-    parser.add_argument("--entities", type=int)
-    parser.add_argument("--summarize", type=int)
-    parser.add_argument("--similar", type=int)
-    parser.add_argument("--card", type=int)
+    parser.add_argument("--lexdiv", type=str, help="Compute lexical diversity metrics")
+    parser.add_argument("--topics", type=int, help="Extract topics from a book")
+    parser.add_argument("--entities", type=int, help="Extract entities from a book")
+    parser.add_argument("--summarize", type=int, help="Summarize a book")
+    parser.add_argument("--similar", type=int, help="Find similar books")
+    parser.add_argument("--card", type=int, help="Generate a full book card")
 
     args = parser.parse_args()
 
-    print("Bookworm en cours de développement...")
+    try:
+        if args.lexdiv is not None:
+            result = lexdiv_from_book(args.lexdiv)
+            print(result)
+
+        elif args.topics is not None:
+            print("Feature --topics en cours de développement...")
+
+        elif args.entities is not None:
+            print("Feature --entities en cours de développement...")
+
+        elif args.summarize is not None:
+            print("Feature --summarize en cours de développement...")
+
+        elif args.similar is not None:
+            print("Feature --similar en cours de développement...")
+
+        elif args.card is not None:
+            print("Feature --card en cours de développement...")
+
+        else:
+            parser.print_help()
+
+    except FileNotFoundError as error:
+        print(f"Erreur: {error}")
+    except Exception as error:
+        print(f"Erreur inattendue: {error}")
 
 
 if __name__ == "__main__":
