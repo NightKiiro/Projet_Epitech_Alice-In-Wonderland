@@ -1,5 +1,5 @@
 import argparse
-import requests #type: ignore
+import requests
 import os
 import re
 
