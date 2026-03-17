@@ -1,6 +1,12 @@
 import argparse
 import requests #type: ignore
 import os
+import re
+
+def clean_filename(title):
+    title = title.lower()
+    title = re.sub(r'[^a-z0-9]+', '_', title)
+    return title.strip('_')
 
 BASE_URL = "https://www.gutenberg.org/files"
 
@@ -37,18 +43,26 @@ def download_book(book_id):
     url = f"{BASE_URL}/{book_id}/{book_id}-0.txt"
     response = requests.get(url)
 
+    data = get_book_info(book_id)
+
     if response.status_code != 200:
         print("Livre introuvable.")
         return
 
     os.makedirs("data/raw", exist_ok=True)
 
-    path = f"data/raw/{book_id}.txt"
+    safe_title = clean_filename(data["title"])
+    if f"data/raw/{book_id}_{safe_title}.txt":
+        print("Ce livre est deja download")
+    else:
+        path = f"data/raw/{book_id}_{safe_title}.txt"
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(response.text)
+            print(f"Livre téléchargé : {path}")
 
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(response.text)
+    
 
-    print(f"Livre téléchargé : {path}")
+    
 
 
 def main():
