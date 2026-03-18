@@ -2,5 +2,8 @@ __pycache__/
 *.pyc
 data/raw/*
 cache/*
+.cache/
 venv/
+.venv/
+data/
 *.pdf
