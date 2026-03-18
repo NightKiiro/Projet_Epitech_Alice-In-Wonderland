@@ -1,6 +1,6 @@
 import argparse
 
-from entities import extract_entities
+from entities import extract_entities_with_cache
 from tools import load_book
 
 def main():
@@ -26,8 +26,9 @@ def main():
             print("Feature --topics en cours de développement...")
 
         elif args.entities is not None:
-            text = load_book(args.entities)
-            result = extract_entities(text)
+            book_id = args.entities
+            text = load_book(book_id)
+            result = extract_entities_with_cache(text, book_id)
             print(result)
 
         elif args.summarize is not None:
