@@ -1,5 +1,6 @@
 import os
 import re
+import json
 from collections import Counter
 
 
@@ -80,13 +81,34 @@ def compute_lexdiv(tokens: list[str]) -> dict:
     }
 
 
+CACHE_DIR = "cache"
+
 def lexdiv_from_book(query: str) -> dict:
+    os.makedirs(CACHE_DIR, exist_ok=True)
+
+    # 1. Trouver le fichier d'abord
     path = find_book_file(query)
 
+    # 2. Construire le nom du cache à partir du vrai fichier
+    filename = os.path.basename(path).replace(".txt", "")
+    cache_file = os.path.join(CACHE_DIR, f"lexdiv_{filename}.json")
+
+    # 3. Si déjà calculé → charger
+    if os.path.exists(cache_file):
+        with open(cache_file, "r", encoding="utf-8") as f:
+            return json.load(f)
+
+    # 4. Sinon → calcul
     with open(path, "r", encoding="utf-8") as file:
         raw_text = file.read()
 
     clean_text = clean_gutenberg_text(raw_text)
     tokens = tokenize_words(clean_text)
 
-    return compute_lexdiv(tokens)
+    result = compute_lexdiv(tokens)
+
+    # 5. Sauvegarde
+    with open(cache_file, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=4)
+
+    return result
