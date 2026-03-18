@@ -1,6 +1,6 @@
 import argparse
 
-from entities import extract_entities_with_cache
+from src.entities import extract_entities_with_cache
 from tools import load_book
 
 def main():
