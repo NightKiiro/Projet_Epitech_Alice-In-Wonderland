@@ -1,26 +1,28 @@
 import os
 import json
 import re
-import requests
 from sklearn.feature_extraction.text import TfidfVectorizer
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
 
+
 CACHE_DIR = ".cache"
+DATA_DIR = "data/raw"
+
 os.makedirs(CACHE_DIR, exist_ok=True)
 
 
 # ---------------------------
-# Load book from Gutenberg
+# Load book from local storage
 # ---------------------------
-def load_book(book_id: str) -> str:
-    url = f"https://www.gutenberg.org/files/{book_id}/{book_id}-0.txt"
-    response = requests.get(url)
+def load_book(book_id: int) -> str:
+    for file in os.listdir(DATA_DIR):
+        if file.startswith(f"{book_id}_"):
+            path = os.path.join(DATA_DIR, file)
+            with open(path, "r", encoding="utf-8") as f:
+                return f.read()
 
-    if response.status_code != 200:
-        raise Exception(f"Failed to fetch book {book_id}")
-
-    return response.text
+    raise Exception("Livre non trouvé. Utilise --download avant.")
 
 
 # ---------------------------
@@ -56,10 +58,7 @@ def preprocess(text: str) -> str:
 def split_sections(text: str):
     sections = re.split(r"chapter\s+\w+", text)
 
-    # remove very small sections
-    sections = [s.strip() for s in sections if len(s.split()) > 50]
-
-    return sections
+    return [s.strip() for s in sections if len(s.split()) > 50]
 
 
 # ---------------------------
@@ -85,16 +84,15 @@ def extract_topics(sections, top_k=10):
 
 
 # ---------------------------
-# Cache handling
+# Cache
 # ---------------------------
 def cache_path(book_id):
     return os.path.join(CACHE_DIR, f"topics_{book_id}.json")
 
 
 def load_cache(book_id):
-    path = cache_path(book_id)
-    if os.path.exists(path):
-        with open(path, "r") as f:
+    if os.path.exists(cache_path(book_id)):
+        with open(cache_path(book_id), "r") as f:
             return json.load(f)
     return None
 
@@ -107,37 +105,18 @@ def save_cache(book_id, data):
 # ---------------------------
 # Main feature
 # ---------------------------
-def topics(book_id: str):
-    # Check cache
+def topics(book_id: int):
     cached = load_cache(book_id)
     if cached:
         print("Loaded from cache")
         return cached
 
-    # Pipeline
     text = load_book(book_id)
     text = clean_gutenberg(text)
     text = preprocess(text)
     sections = split_sections(text)
     results = extract_topics(sections)
 
-    # Save
     save_cache(book_id, results)
 
     return results
-
-
-# ---------------------------
-# CLI usage
-# ---------------------------
-if __name__ == "__main__":
-    import sys
-
-    if len(sys.argv) != 3 or sys.argv[1] != "--topics":
-        print("Usage: python bookworm.py --topics <ID>")
-        sys.exit(1)
-
-    book_id = sys.argv[2]
-    result = topics(book_id)
-
-    print(json.dumps(result, indent=2))
