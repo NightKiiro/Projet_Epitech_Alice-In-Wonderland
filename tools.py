@@ -1,5 +1,5 @@
 import argparse
-import requests
+import requests 
 import os
 import re
 
@@ -65,6 +65,7 @@ def download_book(book_id):
 
     print(f"Livre téléchargé : {path}")
 
+    print(f"Livre téléchargé : {path}")
 
 def main():
 
