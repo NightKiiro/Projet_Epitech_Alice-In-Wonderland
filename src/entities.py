@@ -1,6 +1,5 @@
 import spacy
 from collections import Counter
-import hashlib
 import json
 import os
 
