@@ -47,6 +47,9 @@ def download_book(book_id):
         return
 
     data = get_book_info(book_id)
+    if data is None:
+        print("Impossible de récupérer les infos du livre.")
+        return
 
     os.makedirs("data/raw", exist_ok=True)
 
@@ -59,6 +62,8 @@ def download_book(book_id):
 
     with open(path, "w", encoding="utf-8") as f:
         f.write(response.text)
+
+    print(f"Livre téléchargé : {path}")
 
     print(f"Livre téléchargé : {path}")
 
