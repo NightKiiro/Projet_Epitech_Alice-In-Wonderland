@@ -1,44 +1,44 @@
 import os
 import re
+import requests
 import nltk
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from tools import clean_filename
 
-DATA_DIR = "data/raw"
-CACHE_DIR = "data/cache"
+CACHE_DIR = ".cache"
+os.makedirs(CACHE_DIR, exist_ok=True)
 
 
 # ---------------------------
 # Load book
 # ---------------------------
-def load_book(book_id):
-    files = os.listdir(DATA_DIR)
+def load_book(book_id: str) -> str:
+    url = f"https://www.gutenberg.org/files/{book_id}/{book_id}-0.txt"
+    response = requests.get(url)
 
-    for f in files:
-        if f.startswith(str(book_id) + "_"):
-            path = os.path.join(DATA_DIR, f)
-            with open(path, "r", encoding="utf-8") as file:
-                return file.read()
+    if response.status_code != 200:
+        raise Exception(f"Erreur téléchargement livre {book_id}")
 
-    raise FileNotFoundError("Livre non trouvé. Télécharge-le d'abord.")
+    return response.text
 
 
 # ---------------------------
-# Clean Gutenberg text
+# Clean Gutenberg
 # ---------------------------
-def clean_gutenberg(text):
-    text = re.sub(r"\*\*\* START OF .* \*\*\*", "", text)
-    text = re.sub(r"\*\*\* END OF .* \*\*\*", "", text)
-    text = re.sub(r"\s+", " ", text)
-    return text.strip()
+def clean_gutenberg(text: str) -> str:
+    start = re.search(r"\*\*\* START OF.*\*\*\*", text)
+    end = re.search(r"\*\*\* END OF.*\*\*\*", text)
+
+    if start and end:
+        return text[start.end():end.start()]
+    return text
 
 
 # ---------------------------
-# Split into sentences
+# Split sentences
 # ---------------------------
-def split_sentences(text):
+def split_sentences(text: str):
     return nltk.sent_tokenize(text)
 
 
@@ -58,42 +58,44 @@ def score_sentences(sentences):
 # ---------------------------
 def extract_summary(sentences, scores, top_n=5):
     top_indices = scores.argsort()[::-1][:top_n]
+
+    # garder ordre du texte
     top_indices = sorted(top_indices)
 
-    return " ".join([sentences[i] for i in top_indices])
+    summary = " ".join([sentences[i] for i in top_indices])
+    return summary
 
 
 # ---------------------------
 # Cache
 # ---------------------------
-def summary_cache_path(book_id):
-    os.makedirs(CACHE_DIR, exist_ok=True)
+def cache_path(book_id):
     return os.path.join(CACHE_DIR, f"summary_{book_id}.txt")
 
 
-def load_summary_cache(book_id):
-    path = summary_cache_path(book_id)
+def load_cache(book_id):
+    path = cache_path(book_id)
     if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, "r") as f:
             return f.read()
     return None
 
 
-def save_summary_cache(book_id, summary):
-    path = summary_cache_path(book_id)
-    with open(path, "w", encoding="utf-8") as f:
+def save_cache(book_id, summary):
+    with open(cache_path(book_id), "w") as f:
         f.write(summary)
 
 
 # ---------------------------
 # MAIN FUNCTION
 # ---------------------------
-def summarize(book_id: str):
-    cached = load_summary_cache(book_id)
+def summarize(book_id: str, top_n: int = 5) -> str:
+    # cache
+    cached = load_cache(book_id)
     if cached:
-        print("Loaded from cache")
         return cached
 
+    # pipeline
     text = load_book(book_id)
     text = clean_gutenberg(text)
 
@@ -101,8 +103,24 @@ def summarize(book_id: str):
     sentences = [s for s in sentences if len(s.split()) > 5]
 
     scores = score_sentences(sentences)
-    summary = extract_summary(sentences, scores, top_n=5)
 
-    save_summary_cache(book_id, summary)
+    summary = extract_summary(sentences, scores, top_n)
+
+    # save
+    save_cache(book_id, summary)
 
     return summary
+
+
+# ---------------------------
+# CLI direct (optionnel)
+# ---------------------------
+if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) != 3:
+        print("Usage: python bookworm.py --summarize <book_id>")
+        exit(1)
+
+    book_id = sys.argv[1]
+    print(summarize(book_id))
