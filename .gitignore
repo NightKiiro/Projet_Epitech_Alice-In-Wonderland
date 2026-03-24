@@ -4,3 +4,5 @@ data/raw/*
 cache/*
 venv/
 *.pdf
+.cache/
+cache/
