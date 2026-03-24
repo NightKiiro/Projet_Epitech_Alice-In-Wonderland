@@ -1,4 +1,8 @@
 import argparse
+import nltk
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from src.summarize import summarize
 
 
 def main():
@@ -16,6 +20,14 @@ def main():
 
     args = parser.parse_args()
 
+    # ---------------------------
+    # SUMMARIZE
+    # ---------------------------
+    if args.summarize:
+        result = summarize(str(args.summarize))
+        print(result)
+        return
+    
     print("Bookworm en cours de développement...")
 
 
