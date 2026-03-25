@@ -70,6 +70,7 @@ def main() -> None:
             text = load_book(book_id)
             result = extract_entities_with_cache(text, book_id)
             print(result)
+            return
 
         if args.summarize is not None:
             print("Feature --summarize en cours de développement...")
