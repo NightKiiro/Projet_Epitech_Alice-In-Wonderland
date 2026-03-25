@@ -1,6 +1,10 @@
 import argparse
+import json
+import sys
 
 from src.entities import extract_entities_with_cache
+from src.lexdiv import lexdiv_from_book
+from src.similar import similar_from_book
 from tools import load_book
 
 
