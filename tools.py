@@ -212,6 +212,22 @@ def main() -> None:
 
     parser.print_help()
 
+def load_book(book_id):
+    """
+    Charge un livre depuis data/raw avec son ID
+    """
+
+    folder = "data/raw"
+
+    for filename in os.listdir(folder):
+        if filename.startswith(f"{book_id}_"):
+            path = os.path.join(folder, filename)
+
+            with open(path, "r", encoding="utf-8") as f:
+                return f.read()
+
+    raise FileNotFoundError("Livre non téléchargé")
+
 
 if __name__ == "__main__":
     main()

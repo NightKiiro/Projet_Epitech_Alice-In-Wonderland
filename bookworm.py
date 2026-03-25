@@ -1,10 +1,7 @@
 import argparse
-import json
-import sys
 
-from src.lexdiv import lexdiv_from_book
-from src.similar import similar_from_book
-
+from src.entities import extract_entities_with_cache
+from tools import load_book
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -43,6 +40,13 @@ def print_json(data: dict) -> None:
 
 def main() -> None:
     parser = build_parser()
+    parser.add_argument("--lexdiv", type=int)
+    parser.add_argument("--topics", type=int)
+    parser.add_argument("--entities", type=str)
+    parser.add_argument("--summarize", type=int)
+    parser.add_argument("--similar", type=int)
+    parser.add_argument("--card", type=int)
+
     args = parser.parse_args()
 
     try:
@@ -59,8 +63,10 @@ def main() -> None:
             return
 
         if args.entities is not None:
-            print("Feature --entities en cours de développement...")
-            return
+            book_id = args.entities
+            text = load_book(book_id)
+            result = extract_entities_with_cache(text, book_id)
+            print(result)
 
         if args.summarize is not None:
             print("Feature --summarize en cours de développement...")
@@ -78,7 +84,6 @@ def main() -> None:
     except Exception as error:
         print(f"Erreur inattendue: {error}", file=sys.stderr)
         raise SystemExit(1)
-
 
 if __name__ == "__main__":
     main()
