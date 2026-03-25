@@ -1,26 +1,84 @@
-[User input: --similar <query>]
+```text
++-----------------------------+
+| User runs: --similar <query>|
++-------------+---------------+
               |
               v
-   [find_book_file(query)]
++-----------------------------+
+| Find matching book file     |
+| by ID or title              |
++-------------+---------------+
               |
               v
-   [Load ALL books from data/raw]
++-----------------------------+
+| Build cache file path       |
++-------------+---------------+
               |
               v
-   [Clean all texts]
-(remove header/footer, lowercase)
-              |
-              v
-   [Vectorize with TF-IDF]
-              |
-              v
-   [Compute cosine similarity]
-              |
-              v
-   [Sort results by score]
-              |
-              v
-   [Select top 5 similar books]
-              |
-              v
-   [Save cache + return result]
++-----------------------------+
+| Cache exists ?              |
++------+----------------------+
+       | yes                  | no
+       v                      v
++------------------+   +-----------------------------+
+| Load JSON cache  |   | Load all books from         |
++--------+---------+   | data/raw                    |
+         |             +-------------+---------------+
+         |                           |
+         |                           v
+         |             +-----------------------------+
+         |             | Read raw text of each book  |
+         |             +-------------+---------------+
+         |                           |
+         |                           v
+         |             +-----------------------------+
+         |             | Clean all texts             |
+         |             | - remove Gutenberg header   |
+         |             | - remove Gutenberg footer   |
+         |             | - lowercase                 |
+         |             | - normalize spaces          |
+         |             +-------------+---------------+
+         |                           |
+         |                           v
+         |             +-----------------------------+
+         |             | Vectorize books with TF-IDF |
+         |             +-------------+---------------+
+         |                           |
+         |                           v
+         |             +-----------------------------+
+         |             | Find target book index      |
+         |             +-------------+---------------+
+         |                           |
+         |                           v
+         |             +-----------------------------+
+         |             | Compute cosine similarity   |
+         |             | between target and corpus   |
+         |             +-------------+---------------+
+         |                           |
+         |                           v
+         |             +-----------------------------+
+         |             | Remove target book itself   |
+         |             +-------------+---------------+
+         |                           |
+         |                           v
+         |             +-----------------------------+
+         |             | Sort by similarity score    |
+         |             +-------------+---------------+
+         |                           |
+         |                           v
+         |             +-----------------------------+
+         |             | Keep top 5 similar books    |
+         |             +-------------+---------------+
+         |                           |
+         |                           v
+         |             +-----------------------------+
+         |             | Save JSON cache             |
+         |             +-------------+---------------+
+         |                           |
+         +-------------+-------------+
+                       |
+                       v
+            +-----------------------------+
+            | Return and print result     |
+            +-----------------------------+
+```
