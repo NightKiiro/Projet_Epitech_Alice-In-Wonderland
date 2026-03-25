@@ -5,12 +5,11 @@ import sys
 from src.entities import extract_entities_with_cache
 from src.lexdiv import lexdiv_from_book
 from src.similar import similar_from_book
+from src.topics import clean_gutenberg,summarize, extract_topics
 from tools import load_book
 
-import argparse
-from src.topics import load_book, clean_gutenberg, summarize, extract_topics
+def main():
 
-def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Bookworm NLP Tool"
     )
@@ -58,8 +57,14 @@ def main() -> None:
             return
 
         if args.topics is not None:
-            print("Feature --topics en cours de développement...")
-            return
+            if args.topics:
+        text = load_book(args.topics)
+        text = clean_gutenberg(text)
+
+        topics = extract_topics(text)
+
+        print("\n--- TOPICS ---\n")
+        print(topics)
 
         if args.entities is not None:
             book_id = args.entities
