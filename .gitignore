@@ -6,3 +6,4 @@ venv/
 *.pdf
 .cache/
 cache/
+cache_summarize/
