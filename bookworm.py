@@ -1,12 +1,8 @@
 import argparse
-import nltk
-import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
 from src.summarize import summarize
 
 
 def main():
-
     parser = argparse.ArgumentParser(
         description="Bookworm NLP Tool"
     )
@@ -24,10 +20,10 @@ def main():
     # SUMMARIZE
     # ---------------------------
     if args.summarize:
-        result = summarize(str(args.summarize))
+        result = summarize(args.summarize)
         print(result)
         return
-    
+
     print("Bookworm en cours de développement...")
 
 
