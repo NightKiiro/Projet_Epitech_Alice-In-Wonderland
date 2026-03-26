@@ -1,6 +1,7 @@
 import argparse
 import json
 import sys
+from src.summarize import summarize
 
 from src.entities import extract_entities_with_cache
 from src.lexdiv import lexdiv_from_book
@@ -9,7 +10,6 @@ from src.topics import clean_gutenberg, summarize, extract_topics
 from tools import load_book
 
 def build_parser():
-
     parser = argparse.ArgumentParser(
         description="Bookworm NLP Tool"
     )
@@ -46,11 +46,13 @@ def print_json(data: dict) -> None:
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
-
     try:
-        if args.lexdiv is not None:
-            print_json(lexdiv_from_book(args.lexdiv))
+        if args.summarize:
+            result = summarize(args.summarize)
+            print(result)
             return
+
+        print("Bookworm en cours de développement...")
 
         if args.similar is not None:
             print_json(similar_from_book(args.similar))

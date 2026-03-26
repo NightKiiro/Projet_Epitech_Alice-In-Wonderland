@@ -11,3 +11,7 @@ cache_entities/*
 venv/
 *.pdf
 cache/*
+*.pdf
+.cache/
+cache/
+cache_summarize/
