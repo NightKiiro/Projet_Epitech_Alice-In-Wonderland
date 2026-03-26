@@ -135,9 +135,9 @@ def summarize_text(text: str, n_sentences: int = 5) -> str:
     # GÉNÉRATION FINALE
     # ==============================
     summary = (
-        f"The story follows {subject}, who {beginning.lower()}\n"
-        f"As the story progresses, {middle.lower()}\n"
-        f"In the end, {end.lower()}\n"
+        f"The story follows {subject}, who {beginning.lower()}"
+        f"As the story progresses, {middle.lower()}"
+        f"In the end, {end.lower()}"
     )
 
     return summary
