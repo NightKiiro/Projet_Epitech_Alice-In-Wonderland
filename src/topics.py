@@ -5,16 +5,12 @@ import json
 from sklearn.feature_extraction.text import TfidfVectorizer
 import numpy as np
 
-
 CACHE_DIR = ".cache"
 DATA_DIR = "data/raw"
 
 os.makedirs(CACHE_DIR, exist_ok=True)
 
-
-# ---------------------------
 # Load book
-# ---------------------------
 def load_book(book_id: int) -> str:
     for file in os.listdir(DATA_DIR):
         if file.startswith(f"{book_id}_"):
@@ -23,10 +19,7 @@ def load_book(book_id: int) -> str:
 
     raise Exception("Livre non trouvé. Utilise --download avant.")
 
-
-# ---------------------------
 # Clean Gutenberg
-# ---------------------------
 def clean_gutenberg(text: str) -> str:
     start = re.search(r"\*\*\* START OF.*\*\*\*", text)
     end = re.search(r"\*\*\* END OF.*\*\*\*", text)
@@ -35,18 +28,12 @@ def clean_gutenberg(text: str) -> str:
         return text[start.end():end.start()]
     return text
 
-
-# ---------------------------
 # Split sentences
-# ---------------------------
 def split_sentences(text: str):
     sentences = re.split(r'(?<=[.!?]) +', text)
     return [s.strip() for s in sentences if len(s.split()) > 5]
 
-
-# ---------------------------
 # Extractive summarization
-# ---------------------------
 def summarize_text(text: str, n_sentences=5):
     sentences = split_sentences(text)
 
@@ -66,9 +53,7 @@ def summarize_text(text: str, n_sentences=5):
     return summary
 
 
-# ---------------------------
 # Cache
-# ---------------------------
 def cache_path(book_id):
     return os.path.join(CACHE_DIR, f"summary_{book_id}.txt")
 
@@ -85,9 +70,7 @@ def save_cache(book_id, data):
         f.write(data)
 
 
-# ---------------------------
-# Main summarization feature
-# ---------------------------
+# Main feature
 def summarize(book_id: int):
     cached = load_cache(book_id)
     if cached:
@@ -104,11 +87,7 @@ def summarize(book_id: int):
     return summary
 
 
-# =========================================================
-# TOPIC MODELING
-# =========================================================
-
-
+# TOPIC
 def split_sections(text: str, n_sections: int = 10):
 
     paragraphs = [
