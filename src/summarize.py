@@ -10,9 +10,7 @@ DATA_DIR = "data/raw"
 
 os.makedirs(CACHE_DIR, exist_ok=True)
 
-# ---------------
 # LOAD BOOK
-# ---------------
 def load_book(book_id: int) -> str:
     for file in os.listdir(DATA_DIR):
         if file.startswith(f"{book_id}_"):
@@ -20,16 +18,14 @@ def load_book(book_id: int) -> str:
                 return f.read()
     raise FileNotFoundError("Livre non trouvé. Utilise --download avant.")
 
-# ---------------
 # CLEAN GUTENBERG + TEXT
-# ---------------
 def clean_gutenberg(text: str) -> str:
     start = re.search(r"\*\*\* START OF.*\*\*\*", text)
     end = re.search(r"\*\*\* END OF.*\*\*\*", text)
     if start and end:
         text = text[start.end():end.start()]
 
-    # nettoyage essentiel
+    # cleaning 
     text = re.sub(r'CHAPTER\s+[IVXLC]+\.*', ' ', text)
     text = re.sub(r'_([^_]+)_', r'\1', text)
     text = re.sub(r'\n+', ' ', text)
@@ -37,9 +33,7 @@ def clean_gutenberg(text: str) -> str:
 
     return text.strip()
 
-# ---------------
-# SENTENCE SPLIT (CLEAN + FILTRE FORT)
-# ---------------
+# SENTENCE SPLIT 
 def split_sentences(text: str):
     raw = re.split(r'(?<=[.!?]) +', text)
 
@@ -62,9 +56,7 @@ def split_sentences(text: str):
 
     return sentences
 
-# ---------------
 # FIND MAIN SUBJECT
-# ---------------
 def find_subject(text: str) -> str:
     words = re.findall(r"\b[A-Z][a-z]+\b", text)
 
@@ -80,9 +72,7 @@ def find_subject(text: str) -> str:
 
     return Counter(filtered).most_common(1)[0][0]
 
-# ---------------
-# SUMMARIZATION (FINAL VERSION)
-# ---------------
+# SUMMARIZATION 
 def summarize_text(text: str, n_sentences: int = 5) -> str:
     sentences = split_sentences(text)
 
@@ -94,15 +84,14 @@ def summarize_text(text: str, n_sentences: int = 5) -> str:
     tfidf = vectorizer.fit_transform(sentences)
     scores = np.asarray(tfidf.sum(axis=1)).ravel()
 
-    # pénalité longueur
     lengths = np.array([len(s.split()) for s in sentences])
     scores = scores / (lengths + 1)
 
-    # meilleures phrases (on prend large puis on filtre)
+    # best sentece
     top_idx = np.argsort(scores)[::-1][:8]
     selected = [sentences[i] for i in sorted(top_idx)]
 
-    # nettoyage supplémentaire
+    # ++cleaning
     cleaned = []
     for s in selected:
         if any(x in s for x in ["!", "—"]):
@@ -112,9 +101,7 @@ def summarize_text(text: str, n_sentences: int = 5) -> str:
     if len(cleaned) < 3:
         cleaned = selected[:3]
 
-    # ==============================
-    # STRUCTURE NARRATIVE
-    # ==============================
+    # STRUCTURE 
     subject = find_subject(text)
     if not subject:
         subject = "the main character"
@@ -131,9 +118,6 @@ def summarize_text(text: str, n_sentences: int = 5) -> str:
     middle = simplify(middle)
     end = simplify(end)
 
-    # ==============================
-    # GÉNÉRATION FINALE
-    # ==============================
     summary = (
         f"The story follows {subject}, who {beginning.lower()}"
         f"As the story progresses, {middle.lower()}"
@@ -142,9 +126,7 @@ def summarize_text(text: str, n_sentences: int = 5) -> str:
 
     return summary
 
-# ---------------
 # CACHE JSON
-# ---------------
 def cache_path(book_id: int) -> str:
     return os.path.join(CACHE_DIR, f"summary_{book_id}.json")
 
@@ -161,9 +143,7 @@ def save_cache(book_id: int, summary: str):
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"value": summary}, f, ensure_ascii=False, indent=3)
 
-# ---------------
 # MAIN FUNCTION
-# ---------------
 def summarize(book_id: int) -> str:
     cached = load_cache(book_id)
     if cached:
