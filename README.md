@@ -19,7 +19,6 @@ Le tout est accessible via une interface **CLI simple et rapide**.
 
 ## 📁 Structure du Projet
 .  
-├── Alice_in_Wonderland_project.pdf  
 ├── bookworm.py  
 ├── docs  
 │   ├── card_pipeline.md  
