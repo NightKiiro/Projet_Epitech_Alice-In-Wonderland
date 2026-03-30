@@ -1,8 +1,8 @@
-# 📚 Bookworm – De texte brut à la compréhension littéraire
+# 📚 Alice's Adventure In Wonderland – De texte brut à la compréhension littéraire
 
 ## 🎯 Présentation du projet
 
-**Bookworm** est un moteur NLP léger appliqué à des livres du **Project Gutenberg**.  
+**Alice's Adventure In Wonderland** est un moteur NLP léger appliqué à des livres du **Project Gutenberg**.  
 Son objectif est de transformer des œuvres longues en **cartes de lecture structurées (“book cards”)**, permettant aux éditeurs, lecteurs ou analystes de comprendre rapidement l’essence d’un livre sans le lire intégralement.
 
 Le projet repose sur plusieurs briques NLP indépendantes, combinées dans un pipeline global :
