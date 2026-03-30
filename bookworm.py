@@ -6,8 +6,9 @@ from src.summarize import summarize
 from src.entities import extract_entities_with_cache
 from src.lexdiv import lexdiv_from_book
 from src.similar import similar_from_book
-from src.topics import clean_gutenberg, summarize, extract_topics
+from src.topics import clean_gutenberg, extract_topics
 from tools import load_book
+from src.card import build_card
 
 def build_parser():
     parser = argparse.ArgumentParser(
@@ -47,12 +48,14 @@ def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
     try:
+        if args.lexdiv is not None:
+            print_json(lexdiv_from_book(args.lexdiv))
+            return
+
         if args.summarize:
             result = summarize(args.summarize)
             print(result)
             return
-
-        print("Bookworm en cours de développement...")
 
         if args.similar is not None:
             print_json(similar_from_book(args.similar))
@@ -74,12 +77,9 @@ def main() -> None:
             print(result)
             return
 
-        if args.summarize is not None:
-            print("Feature --summarize en cours de développement...")
-            return
-
         if args.card is not None:
-            print("Feature --card en cours de développement...")
+            result = build_card(args.card)
+            print_json(result)
             return
 
         parser.print_help()

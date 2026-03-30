@@ -1,0 +1,185 @@
+{
+    "info": {
+        "id": "11",
+        "authors": "Carroll, Lewis",
+        "bookshelves": "N/A"
+    },
+    "lexdiv": {
+        "tok": 27433,
+        "typ": 2578,
+        "hap": 1109,
+        "ttr": 0.094,
+        "mwl": 3.9409,
+        "mwf": 10.6412
+    },
+    "topics": {
+        "1": [
+            "alice",
+            "chapter",
+            "mouse",
+            "little",
+            "way",
+            "ll",
+            "rabbit",
+            "key",
+            "think",
+            "said"
+        ],
+        "2": [
+            "dodo",
+            "mouse",
+            "said",
+            "alice",
+            "ll",
+            "fan",
+            "gloves",
+            "dinah",
+            "little",
+            "race"
+        ],
+        "3": [
+            "alice",
+            "little",
+            "puppy",
+            "said",
+            "rabbit",
+            "chimney",
+            "stick",
+            "thought",
+            "voice",
+            "heard"
+        ],
+        "4": [
+            "pigeon",
+            "footman",
+            "said",
+            "alice",
+            "serpent",
+            "eggs",
+            "door",
+            "youth",
+            "little",
+            "serpents"
+        ],
+        "5": [
+            "alice",
+            "said",
+            "baby",
+            "cat",
+            "hatter",
+            "march",
+            "like",
+            "hare",
+            "little",
+            "thought"
+        ],
+        "6": [
+            "dormouse",
+            "alice",
+            "said",
+            "hatter",
+            "gardeners",
+            "queen",
+            "march",
+            "clock",
+            "hare",
+            "time"
+        ],
+        "7": [
+            "alice",
+            "said",
+            "moral",
+            "hedgehog",
+            "duchess",
+            "queen",
+            "flamingo",
+            "game",
+            "cat",
+            "appeared"
+        ],
+        "8": [
+            "turtle",
+            "mock",
+            "gryphon",
+            "dance",
+            "said",
+            "join",
+            "alice",
+            "whiting",
+            "won",
+            "sea"
+        ],
+        "9": [
+            "court",
+            "alice",
+            "gryphon",
+            "beautiful",
+            "soup",
+            "soo",
+            "oop",
+            "said",
+            "turtle",
+            "mock"
+        ],
+        "10": [
+            "said",
+            "king",
+            "jury",
+            "court",
+            "alice",
+            "sister",
+            "dream",
+            "little",
+            "gave",
+            "queen"
+        ]
+    },
+    "entities": {
+        "characters": [
+            "Alice",
+            "Bill",
+            "Hatter",
+            "King",
+            "Majesty",
+            "Mouse",
+            "Pigeon",
+            "Queen"
+        ],
+        "locations": [
+            "Australia",
+            "Beautiful",
+            "Canterbury",
+            "Cheshire Cat",
+            "Crab",
+            "Dinah",
+            "Duchess",
+            "England",
+            "Esq",
+            "France",
+            "Geography",
+            "King",
+            "Latin Grammar",
+            "London",
+            "Magpie",
+            "Mouse",
+            "New Zealand",
+            "Nile",
+            "Northumbria",
+            "Paris",
+            "Rabbit",
+            "Rome",
+            "Tillie",
+            "Tortoise",
+            "Wonderland",
+            "the Cheshire Cat",
+            "the Lobster Quadrille",
+            "the March Hare",
+            "the White Rabbit",
+            "turkey"
+        ]
+    },
+    "summary": "The story follows Alice, who alice’s right foot, esq., hearthrug, near the fender, (with alice’s love).As the story progresses, time alice waited patiently until it chose to speak again.In the end, very soon came upon a gryphon, lying fast asleep in the sun.",
+    "similar": [
+        "16_peter_pan_b_peter_and_wendy"
+    ]
+}
